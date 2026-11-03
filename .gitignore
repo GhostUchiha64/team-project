@@ -21,6 +21,7 @@ venv/
 
 # Generated output logs/params (can be reproduced by running the script)
 *.txt
+!requirements.txt
 MLR_*.png
 
 # IDE

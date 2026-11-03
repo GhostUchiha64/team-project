@@ -12,11 +12,16 @@ Original file is located at
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from pathlib import Path
 
-from google.colab import drive
-drive.mount('/content/drive')
+try:
+    from google.colab import drive as _drive
+    _drive.mount('/content/drive')
+except ImportError:
+    pass
 
-df = pd.read_csv("/content/drive/MyDrive/Colab Notebooks/527 - Predictive Modeling/Team Project/Data.csv")
+DATA_DIR = Path(__file__).resolve().parent / "data"
+df = pd.read_csv(DATA_DIR / "Data.csv")
 
 # Normalize features (Min-Max Scaling) to bring all values into the range [0,1]
 df[['x1', 'x2']] = (df[['x1', 'x2']] - df[['x1', 'x2']].min()) / (df[['x1', 'x2']].max() - df[['x1', 'x2']].min())
